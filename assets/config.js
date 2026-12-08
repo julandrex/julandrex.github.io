@@ -15,9 +15,11 @@ window.JLX_CONFIG = {
 
   // Formules : bornes en nombre de médecins actifs, prix mensuel HTVA en euros.
   formules: [
-    { id: 'petit',  nom: 'Service jusqu\'à 15 médecins', max: 15, prix: 90 },
-    { id: 'moyen',  nom: 'Service de 16 à 40 médecins',  max: 40, prix: 150 },
-    { id: 'grand',  nom: 'Service de 41 à 80 médecins',  max: 80, prix: 200 }
+    { id: 'petit',     nom: 'Service de 1 à 14 médecins',  max: 14, prix: 100 },
+    { id: 'moyen',     nom: 'Service de 15 à 39 médecins', max: 39, prix: 180 },
+    { id: 'grand',     nom: 'Service de 40 à 79 médecins', max: 79, prix: 290 },
+    { id: 'tresgrand', nom: 'Service de 80 à 99 médecins', max: 99, prix: 5000 / 12.1 } // 500 € TVAC par mois, 5 000 € TVAC par an (TVA 21 %)
+    // À partir de 100 médecins : sur devis
   ],
   moisOffertsAnnuel: 2,      // paiement annuel : 12 mois pour le prix de 10
   miseEnRoute: 600,          // offerte avec un engagement de 12 mois

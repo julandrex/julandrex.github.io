@@ -6,7 +6,7 @@
 
   function $(s, r) { return (r || document).querySelector(s); }
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
-  function euros(n) { return n.toLocaleString('fr-BE', { maximumFractionDigits: 0 }) + ' €'; }
+  function euros(n) { var c = Math.abs(n - Math.round(n)) > 0.004 ? 2 : 0; return n.toLocaleString('fr-BE', { minimumFractionDigits: c, maximumFractionDigits: c }) + ' €'; }
 
   /* ---------- Menu mobile ---------- */
   var burger = $('.burger'), nav = $('.nav');
@@ -123,12 +123,17 @@
     var periode = 'mensuel';
     var sortie = $('#effectif-val'), montant = $('#montant'), unite = $('#unite'),
         nomF = $('#formule-nom'), detail = $('#detail'), btn = $('#btn-souscrire');
+    function afficheMontant(n) { // centimes en plus petit : le montant tient sur une ligne
+      var s = euros(n), m = s.match(/^(.*?)(,\d\d)(\s€)$/);
+      if (!m) { montant.textContent = s; return; }
+      montant.textContent = m[1]; var sm = document.createElement('small'); sm.textContent = m[2] + m[3]; montant.appendChild(sm);
+    }
     function maj() {
       var n = +curseur.value;
       sortie.textContent = n >= 120 ? '120+' : n;
       var f = formulePour(n);
       if (!f) {
-        nomF.textContent = 'Plus de 80 médecins ou plusieurs services';
+        nomF.textContent = 'À partir de 100 médecins ou plusieurs services';
         montant.textContent = 'Sur devis'; unite.textContent = '';
         detail.textContent = 'Un prix établi avec vous selon le nombre de services et de sites.';
         btn.textContent = 'Demander un devis'; btn.href = '#demo';
@@ -137,10 +142,10 @@
       nomF.textContent = f.nom;
       if (periode === 'annuel') {
         var an = f.prix * (12 - (C.moisOffertsAnnuel || 0));
-        montant.textContent = euros(an); unite.textContent = 'HTVA par an';
+        afficheMontant(an); unite.textContent = 'HTVA par an';
         detail.textContent = 'Soit ' + euros(Math.round(an / 12)) + ' par mois. ' + (C.moisOffertsAnnuel || 0) + ' mois offerts par rapport au paiement mensuel.';
       } else {
-        montant.textContent = euros(f.prix); unite.textContent = 'HTVA par mois';
+        afficheMontant(f.prix); unite.textContent = 'HTVA par mois';
         detail.textContent = 'Sans engagement de durée. Le prix suit l\'effectif, revu une fois par an.';
       }
       btn.textContent = 'Commander cette formule';

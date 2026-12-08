@@ -345,6 +345,8 @@ input[type="range"] { width: 100%; accent-color: var(--encre); height: 28px; cur
 .montant { display: flex; align-items: baseline; gap: 10px; margin: 10px 0 4px; }
 .montant b { font-size: clamp(56px, 6vw, 76px); font-weight: 800; letter-spacing: -0.045em; line-height: 1; font-variant-numeric: tabular-nums; }
 .montant span { color: rgba(255,255,255,.7); font-size: 17px; }
+.montant b { white-space: nowrap; }
+.montant b small { font-size: .5em; font-weight: 800; letter-spacing: -0.02em; }
 .calcul-prix .detail { color: rgba(255,255,255,.66); font-size: 15px; min-height: 48px; }
 .calcul-prix .btn { margin-top: auto; width: 100%; }
 .calcul-prix .sous-btn { margin-top: 12px; font-size: 14px; color: rgba(255,255,255,.6); text-align: center; }

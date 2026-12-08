@@ -355,8 +355,8 @@
         <label for="effectif">Médecins actifs dans le service</label>
         <p class="aide">Ceux qui figurent au planning, assistants compris.</p>
         <div class="effectif"><output id="effectif-val" for="effectif">50</output><span>médecins</span></div>
-        <input type="range" id="effectif" min="5" max="120" step="1" value="50">
-        <div class="echelle" aria-hidden="true"><span style="left:0.0%">5</span><span style="left:8.7%">15</span><span style="left:30.43%">40</span><span style="left:65.22%">80</span><span style="left:100.0%">120+</span></div>
+        <input type="range" id="effectif" min="1" max="120" step="1" value="50">
+        <div class="echelle" aria-hidden="true"><span style="left:0.0%">1</span><span style="left:11.76%">15</span><span style="left:32.77%">40</span><span style="left:66.39%">80</span><span style="left:83.19%">100</span><span style="left:100.0%">120+</span></div>
         <div class="periode" role="group" aria-label="Période de paiement">
           <button type="button" data-p="mensuel" aria-pressed="true">Mensuel</button>
           <button type="button" data-p="annuel" aria-pressed="false">Annuel <span class="gain">2 mois offerts</span></button>
@@ -427,7 +427,7 @@
       </div>
       <div class="duo">
         <div class="champ"><label for="d-hopital">Hôpital et service *</label><input id="d-hopital" name="hopital" autocomplete="organization" required></div>
-        <div class="champ"><label for="d-taille">Nombre de médecins</label><select id="d-taille" name="taille"><option>Moins de 15</option><option>De 16 à 40</option><option selected>De 41 à 80</option><option>Plus de 80</option></select></div>
+        <div class="champ"><label for="d-taille">Nombre de médecins</label><select id="d-taille" name="taille"><option>De 1 à 14</option><option>De 15 à 39</option><option selected>De 40 à 79</option><option>De 80 à 99</option><option>100 et plus</option></select></div>
       </div>
       <div class="duo">
         <div class="champ"><label for="d-email">E-mail professionnel *</label><input id="d-email" name="email" type="email" autocomplete="email" required></div>
