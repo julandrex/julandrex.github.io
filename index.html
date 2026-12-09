@@ -26,6 +26,7 @@
     <a class="marque" href="./" aria-label="Julandrex, accueil"><img src="assets/julandrex-logo.svg" alt="" width="36" height="36">Julandrex</a>
     <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     <nav class="nav" id="nav" aria-label="Navigation principale">
+      <a href="#video">Vidéo</a>
       <a href="#fonctionnement">Fonctionnement</a>
       <a href="#medecins">Pour les médecins</a>
       <a href="#securite">Sécurité</a>
@@ -98,6 +99,26 @@
     <p class="film-hud film-hud-d" aria-hidden="true"><span id="film-aide">Survolez le planning</span><span>Médecins fictifs</span></p>
     <p class="hud hud-gauche" aria-hidden="true"><span id="hud-phase">Faites défiler pour construire le planning</span><b id="hud-pct">0 %</b></p>
     <p class="hud hud-droite"><span><i></i>En or, les postes de Dr M.V., ceux qu'il retrouve sur son téléphone.</span><span>Médecins fictifs, exemple d'illustration.</span></p>
+  </div>
+</section>
+
+<!-- Présentation vidéo : rien n'est chargé avant le clic -->
+<section class="presentation" id="video" aria-labelledby="t-video">
+  <div class="wrap">
+    <div class="sect-tete">
+      <h2 id="t-video" class="rev">Julandrex en six minutes.</h2>
+      <p class="rev">Du tableur au planning publié : ce que le responsable gagne, écran par écran. À regarder avec le son.</p>
+    </div>
+    <div class="lecteur rev">
+      <video id="video-presentation" controls playsinline preload="none" poster="assets/video/julandrex-presentation.jpg" width="1920" height="1080">
+        <source src="assets/video/julandrex-presentation.mp4" type="video/mp4">
+        <a href="assets/video/julandrex-presentation.mp4">Télécharger la vidéo de présentation (MP4)</a>
+      </video>
+      <button class="lecteur-lancer" type="button" hidden aria-label="Lire la vidéo de présentation, 5 minutes 47">
+        <span class="lecteur-rond" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>
+        <span class="lecteur-txt"><b>Lire la présentation</b><span>5 min 47 s</span></span>
+      </button>
+    </div>
   </div>
 </section>
 

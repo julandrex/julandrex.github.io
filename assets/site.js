@@ -324,3 +324,25 @@
     ok.hidden = false;
   });
 })();
+
+/* Vidéo de présentation : rien ne se charge avant le clic, pause hors de l'écran */
+(function () {
+  'use strict';
+  var v = document.getElementById('video-presentation');
+  var b = document.querySelector('.lecteur-lancer');
+  if (!v || !b) return;
+  v.removeAttribute('controls');
+  b.hidden = false;
+  b.addEventListener('click', function () {
+    b.hidden = true;
+    v.setAttribute('controls', '');
+    var p = v.play();
+    if (p && p.catch) p.catch(function () {});
+    v.focus();
+  });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (entrees) {
+      if (!entrees[0].isIntersecting && !v.paused) v.pause();
+    }, { threshold: 0.25 }).observe(v);
+  }
+})();

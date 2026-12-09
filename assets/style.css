@@ -843,3 +843,18 @@ html.film-on:has(.barre-client) .film-chap[data-phase="5"] { top: auto; }
   .film-on .film-chap[data-phase="5"] .film-grand { font-size: clamp(26px, 2.6vw, 38px); margin-bottom: 8px; }
   .film-on .film-chap[data-phase="5"] .film-petit { font-size: 16px; margin: 0 auto; }
 }
+
+/* Présentation vidéo (09/12/2026) : aperçu léger, vidéo chargée au clic */
+.presentation { padding-bottom: clamp(64px, 8vw, 112px); }
+.lecteur { position: relative; aspect-ratio: 16 / 9; border-radius: 20px; overflow: hidden; background: var(--nuit); box-shadow: 0 30px 80px -34px rgba(10, 29, 54, .5), 0 0 0 1px rgba(14, 42, 78, .08); }
+.lecteur video { display: block; width: 100%; height: 100%; object-fit: cover; background: var(--nuit); }
+.lecteur-lancer { position: absolute; inset: 0; display: flex; align-items: flex-end; gap: 16px; padding: clamp(18px, 3vw, 36px); border: 0; background: linear-gradient(to top, rgba(10, 29, 54, .6), rgba(10, 29, 54, 0) 45%); color: #fff; cursor: pointer; font: inherit; text-align: left; }
+.lecteur-lancer[hidden] { display: none; }
+.lecteur-rond { flex: none; width: clamp(56px, 6vw, 76px); height: clamp(56px, 6vw, 76px); border-radius: 50%; background: var(--or); color: var(--nuit); display: grid; place-items: center; box-shadow: 0 12px 30px -10px rgba(201, 161, 46, .7); transition: transform .2s ease, background-color .2s ease; }
+.lecteur-rond svg { width: 42%; height: 42%; margin-left: 6%; }
+.lecteur-lancer:hover .lecteur-rond, .lecteur-lancer:focus-visible .lecteur-rond { transform: scale(1.07); background: var(--or-clair); }
+.lecteur-txt { display: flex; flex-direction: column; gap: 2px; line-height: 1.2; }
+.lecteur-txt b { font-size: clamp(17px, 1.6vw, 21px); font-weight: 700; }
+.lecteur-txt span { font-size: 15px; color: rgba(255, 255, 255, .75); font-variant-numeric: tabular-nums; }
+@media (min-width: 901px) and (max-width: 1180px) { .nav { gap: 20px; } .nav > a:not(.btn) { white-space: nowrap; } }
+@media (max-width: 700px) { .lecteur { border-radius: 14px; } .lecteur-txt { display: none; } .lecteur-lancer { padding: 14px; } .lecteur-rond { width: 52px; height: 52px; } }
